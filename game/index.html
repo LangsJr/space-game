@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Salvage — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="view" width="1280" height="720"></canvas>
+
+  <div id="hud-top">
+    <div class="hud-group">
+      <div class="bar-row"><span class="bar-label">FUEL</span>
+        <div class="bar"><div id="fuelFill" class="fill fuel"></div></div>
+        <span id="fuelText" class="bar-num">100 / 100</span></div>
+      <div class="bar-row"><span class="bar-label">HULL</span>
+        <div class="bar"><div id="hullFill" class="fill hull"></div></div>
+        <span id="hullText" class="bar-num">100 / 100</span></div>
+      <div class="hud-figures">
+        <span>⬡ RESOURCES <b id="resText">0 / 200</b></span>
+        <span>⏱ TIME <b id="timeText">05:00</b></span>
+      </div>
+    </div>
+    <canvas id="mini" width="220" height="140" title="Sector map"></canvas>
+  </div>
+
+  <aside id="log-panel">
+    <h2>DISCOVERY LOG</h2>
+    <ul id="logList"></ul>
+  </aside>
+
+  <button id="dockBtn" class="hidden">⬇ DOCK (E)</button>
+  <button id="muteBtn">🔊 SOUND</button>
+  <div id="hint">WASD / arrows — thrust &nbsp;·&nbsp; Click a site — scan &nbsp;·&nbsp; E — dock &nbsp;·&nbsp; M — mute</div>
+
+  <div id="howto" class="overlay">
+    <div class="panel">
+      <h1>STARFALL SALVAGE</h1>
+      <p class="tagline">A survey ship. A dark sector. Nine sites worth reaching.</p>
+      <ol>
+        <li><b>Fly</b> with WASD or the arrow keys. Thrust has drift — plan your stops.</li>
+        <li><b>Scan</b> a site by clicking it (within range, costs 2 fuel) to learn what it holds.</li>
+        <li><b>Dock</b> with E when you are close to collect its salvage — or refuel at DEPOT ORION.</li>
+        <li><b>Win</b> by salvaging <b>200 units</b> before the 5:00 clock runs out.</li>
+        <li><b>Watch your fuel.</b> Every burn is a decision: a far rich planet may cost more than it pays. The derelict station pays well — and its debris bites.</li>
+      </ol>
+      <button id="startBtn" class="big">▶ START MISSION</button>
+      <p class="fine">9 sites · fixed map · no network · sound: tiny beeps only</p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="panel">
+      <h1 id="endTitle">MISSION COMPLETE</h1>
+      <p id="endReason" class="tagline"></p>
+      <p id="endStats" class="stats"></p>
+      <button id="againBtn" class="big">↻ FLY AGAIN (R)</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { createGame } from './src/main.js';
+import { applyShot } from './src/shots.js';
+
+const els = {
+  view: document.getElementById('view'),
+  mini: document.getElementById('mini'),
+  fuelFill: document.getElementById('fuelFill'),
+  fuelText: document.getElementById('fuelText'),
+  hullFill: document.getElementById('hullFill'),
+  hullText: document.getElementById('hullText'),
+  resText: document.getElementById('resText'),
+  timeText: document.getElementById('timeText'),
+  logList: document.getElementById('logList'),
+  dockBtn: document.getElementById('dockBtn'),
+  muteBtn: document.getElementById('muteBtn'),
+  howto: document.getElementById('howto'),
+  end: document.getElementById('end'),
+  endTitle: document.getElementById('endTitle'),
+  endReason: document.getElementById('endReason'),
+  endStats: document.getElementById('endStats'),
+  startBtn: document.getElementById('startBtn'),
+  againBtn: document.getElementById('againBtn'),
+};
+
+const game = createGame(els);
+// Test hook: the playtest drives the page through this handle.
+window.__game = game;
+const shot = new URLSearchParams(location.search).get('shot');
+if (shot) applyShot(game, shot);
+</script>
+</body>
+</html>
